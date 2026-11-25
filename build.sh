@@ -8,5 +8,6 @@ cd "$(dirname "$0")"
 rpmbuild --target aarch64 \
     --define "_sourcedir $PWD" \
     --define "_topdir $PWD/rpmbuild" \
+    --define "_rpmformat 4" \
     -bb rpm/piper-ansage.spec
 ls -l rpmbuild/RPMS/aarch64/
