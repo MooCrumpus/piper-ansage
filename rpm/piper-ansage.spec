@@ -20,7 +20,7 @@ Requires:   curl
 
 %description
 Ersetzt /usr/bin/pico2wave durch Piper mit deutschen und englischen Stimmen
-(Thorsten, Kerstin, Alan, Jenny …). Für Pure Maps, TransitHop, VoltHop und andere Apps.
+(Thorsten, Kerstin, Alan, Jenny …). Für Pure Maps, VoltHop, TransitHop und andere Apps.
 
 %install
 rm -rf %{buildroot}
