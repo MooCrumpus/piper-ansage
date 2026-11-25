@@ -1,0 +1,77 @@
+#!/bin/sh
+#
+# pico2wave-Ersatz für Pure Maps & Co.: gleiche Aufrufform wie PicoTTS,
+# gesprochen wird aber mit Piper (neuronale Stimmen, offline).
+#
+#   pico2wave -w ausgabe.wav [-l de-DE] [-s kerstin] "Text"
+#   pico2wave --wave=ausgabe.wav --lang=de-DE --stimme=kerstin "Text"
+#
+# Stimme:
+#   -s/--stimme oder die Umgebungsvariable PIPER_STIMME wählen eine Stimme
+#   aus katalog.txt (z. B. kerstin, thorsten, jenny, alan). Sie wird nur
+#   genommen, wenn sie installiert ist und zur Sprache passt.
+#   Sonst gilt die Standardstimme der Sprache: Link stimmen/<sprache>.onnx
+#   (z. B. de.onnx, en.onnx), gesetzt mit „piper-stimme“.
+#   Ohne passende Stimme spricht eSpeak NG.
+#
+# Teil von piper-ansage, © 2026 PinkChickPower, GPLv3 oder neuer.
+
+DIR=/usr/share/piper-ansage
+out=""
+lang="en-US"
+text=""
+stimme="${PIPER_STIMME:-}"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -w|--wave) out="$2"; shift 2 ;;
+        --wave=*)  out="${1#--wave=}"; shift ;;
+        -l|--lang) lang="$2"; shift 2 ;;
+        --lang=*)  lang="${1#--lang=}"; shift ;;
+        -s|--stimme) stimme="$2"; shift 2 ;;
+        --stimme=*)  stimme="${1#--stimme=}"; shift ;;
+        --usage|-h|--help)
+            echo "Aufruf: pico2wave -w datei.wav [-l de-DE] [-s stimme] Text"; exit 0 ;;
+        --) shift; text="$text${text:+ }$*"; break ;;
+        *)  text="$text${text:+ }$1"; shift ;;
+    esac
+done
+
+if [ -z "$out" ]; then
+    echo "pico2wave (Piper): Ausgabedatei fehlt (-w datei.wav)" >&2
+    exit 2
+fi
+
+# Zeilenumbrüche würden bei Piper einzelne Sätze erzeugen – in Leerzeichen wandeln
+text=$(printf '%s' "$text" | tr '\n' ' ')
+code=${lang%%-*}        # de-DE -> de
+code=${code%%_*}        # de_DE -> de
+
+export LD_LIBRARY_PATH="$DIR/piper${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+model=""
+# 1. gewünschte Stimme, wenn installiert und in der richtigen Sprache
+if [ -n "$stimme" ] && [ -f "$DIR/katalog.txt" ]; then
+    zeile=$(awk -v n="$stimme" '!/^#/ && $1 == n { print $2, $3 }' "$DIR/katalog.txt")
+    s_lang=${zeile%% *}
+    s_pfad=${zeile#* }
+    if [ -n "$zeile" ] && [ "$s_lang" = "$code" ]; then
+        # de/de_DE/kerstin/low -> de_DE-kerstin-low.onnx
+        f=$(echo "$s_pfad" | awk -F/ '{ print $2 "-" $3 "-" $4 }')
+        [ -f "$DIR/stimmen/$f.onnx" ] && model="$DIR/stimmen/$f.onnx"
+    fi
+fi
+# 2. Standardstimme der Sprache
+if [ -z "$model" ]; then
+    model=$(readlink -f "$DIR/stimmen/$code.onnx" 2>/dev/null)
+fi
+
+if [ -n "$model" ] && [ -f "$model" ]; then
+    if printf '%s\n' "$text" | "$DIR/piper/piper" --model "$model" \
+           --output_file "$out" 2>/dev/null && [ -s "$out" ]; then
+        exit 0
+    fi
+fi
+
+# Rückfall: eSpeak NG (liegt dem Piper-Paket bei)
+exec "$DIR/piper/espeak-ng" --path="$DIR/piper" -v "$code" -w "$out" "$text"
