@@ -12,6 +12,10 @@ Requires:   curl
 %define __brp_strip /bin/true
 %define __brp_strip_static_archive /bin/true
 %define __brp_strip_comment_note /bin/true
+# Payload mit gzip wie beim Original (Ubuntu-rpm 6 nimmt sonst zstd, das kann das Telefon evtl. nicht)
+%define _binary_payload w9.gzdio
+# Paketformat 4 wie beim Original (rpm 6 baut sonst Format 6, das rpm auf dem Telefon ist älter)
+%define _rpmformat 4
 
 # Bau im Projektordner (siehe build.sh):
 #   rpmbuild --target aarch64 --define "_sourcedir $PWD" --define "_topdir $PWD/rpmbuild" -bb rpm/piper-ansage.spec
@@ -41,7 +45,7 @@ install -d %{buildroot}%{_datadir}/%{name}/piper/pkgconfig
 install -d %{buildroot}%{_datadir}/%{name}/stimmen
 
 %files
-%defattr(-,root,root,-)
+%defattr(-,root,root,755)
 %{_bindir}/pico2wave
 %{_bindir}/piper-stimme
 %dir %{_datadir}/%{name}
