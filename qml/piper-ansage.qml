@@ -3,7 +3,7 @@
  * Stimmen laden, Standardstimme je Sprache wählen, Probe anhören,
  * Briefkasten-Dienst für Sandbox-Apps (TransitHop, VoltHop …) prüfen.
  * Texte in qsTr (Deutsch = Quelltext), Übersetzungen in translations/.
- * Autor: PinkChickPower, Lizenz GPL-3.0-or-later
+ * Autor: MooCrumpus, Lizenz GPL-3.0-or-later
  */
 import QtQuick 2.6
 import Sailfish.Silica 1.0
@@ -15,7 +15,7 @@ ApplicationWindow {
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
 
-    readonly property string version: "1.2.1"
+    readonly property string version: "1.2.2"
 
     property bool bereit: false         // Python geladen, Liste gelesen
     property var dienst: ({})           // {aktiv, apps: [{name, bereit}]}

@@ -1,6 +1,6 @@
 Name:       piper-ansage
 Summary:    Piper-Stimmen als pico2wave-Ersatz, mit App und Ansagen-Dienst
-Version:    1.2.1
+Version:    1.2.2
 Release:    1
 License:    GPLv3+ and MIT
 URL:        https://github.com/MooCrumpus/piper-ansage

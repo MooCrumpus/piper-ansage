@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # Piper-Stimmen – App-Symbol erzeugen (runder Farbverlauf mit Schallwellen)
 #   python3 tools/make_icon.py   -> icons/<n>x<n>/piper-ansage.png (86, 108, 128, 172)
-# Braucht Pillow (pip install pillow). Teil von piper-ansage, © 2026 PinkChickPower, GPL-3.0-or-later.
+# Braucht Pillow (pip install pillow). Teil von piper-ansage, © 2026 MooCrumpus, GPL-3.0-or-later.
 import math
 import os
 from PIL import Image, ImageDraw, ImageFilter

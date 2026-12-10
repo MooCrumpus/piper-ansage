@@ -2,7 +2,7 @@
 # build.sh – baut piper-ansage als aarch64-RPM (ohne SDK, mit rpmbuild).
 # Ergebnis: rpmbuild/RPMS/aarch64/piper-ansage-<version>-1.aarch64.rpm
 # Braucht rpmbuild (Ubuntu: sudo apt install rpm).
-# Teil von piper-ansage, © 2026 PinkChickPower, GPLv3 oder neuer.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPLv3 oder neuer.
 set -e
 cd "$(dirname "$0")"
 rpmbuild --target aarch64 \

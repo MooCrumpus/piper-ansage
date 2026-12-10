@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # Piper-Stimmen (piper-ansage) – Übersetzungsdateien erzeugen
-# Copyright (C) 2026 PinkChickPower, GPL-3.0-or-later
+# Copyright (C) 2026 MooCrumpus, GPL-3.0-or-later
 #
 # Quelle der Übersetzungen: translations/src/<sprache>.txt (Paare "de: …" / "<sprache>: …").
 # Daraus entstehen

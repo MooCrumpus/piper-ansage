@@ -15,7 +15,7 @@
 # Die Stimmen liegen in ~/.local/share/piper-ansage/stimmen/.
 # Stimmen am alten Ort /usr/share/piper-ansage/stimmen/ gelten weiter.
 #
-# Teil von piper-ansage, © 2026 PinkChickPower, GPLv3 oder neuer.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPLv3 oder neuer.
 
 DIR=/usr/share/piper-ansage
 STIMMEN=${PIPER_STIMMEN_DIR:-$HOME/.local/share/piper-ansage/stimmen}

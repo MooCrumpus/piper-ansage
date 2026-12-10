@@ -18,7 +18,7 @@
 #   4. Der Dienst spricht den Text mit pico2wave (Piper) und legt <id>.wav ab,
 #      bei Fehlern <id>.fehler. Die Anfrage löscht er.
 #
-# Teil von piper-ansage, © 2026 PinkChickPower, GPL-3.0-or-later.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPL-3.0-or-later.
 
 import ctypes
 import ctypes.util
@@ -33,7 +33,7 @@ import subprocess
 import sys
 import time
 
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 HOME = os.path.expanduser("~")
 SHARE = os.path.join(HOME, ".local", "share")
 # Briefkästen: Datenordner von Sailjail-Apps (Organisation/App) und einfache App-Ordner

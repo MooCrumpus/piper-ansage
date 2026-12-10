@@ -3,7 +3,7 @@
 # Test für briefkasten.py und client/piperpost.py – läuft am PC ohne Piper:
 # ein Ersatz-pico2wave schreibt eine Datei mit dem Text.
 #   python3 tests/test_briefkasten.py
-# Teil von piper-ansage, © 2026 PinkChickPower, GPL-3.0-or-later.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPL-3.0-or-later.
 import json
 import os
 import signal

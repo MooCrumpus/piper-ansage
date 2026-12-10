@@ -18,7 +18,7 @@
 #   ~/.local/share/piper-ansage/stimmen/   (lädt die App ohne root)
 # Der alte Ort /usr/share/piper-ansage/stimmen/ wird weiter gelesen.
 #
-# Teil von piper-ansage, © 2026 PinkChickPower, GPLv3 oder neuer.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPLv3 oder neuer.
 
 DIR=/usr/share/piper-ansage
 # Stimmenordner: zuerst der des Benutzers, dann der alte gemeinsame

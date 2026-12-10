@@ -11,7 +11,7 @@
 # Sichtbare Texte macht QML (qsTr); von hier kommen nur Kennungen und Zahlen,
 # Fehlermeldungen technischer Art gehen unverändert durch.
 #
-# Teil von piper-ansage, © 2026 PinkChickPower, GPL-3.0-or-later.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPL-3.0-or-later.
 
 import glob
 import json
@@ -29,7 +29,7 @@ except ImportError:                     # Test am PC ohne PyOtherSide
         def send(*args):
             print("send", args)
 
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 DIR = "/usr/share/piper-ansage"
 HIER = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.expanduser("~")

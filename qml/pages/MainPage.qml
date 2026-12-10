@@ -2,7 +2,7 @@
  * Piper-Stimmen – Hauptseite: Briefkasten-Dienst und Stimmenliste
  * Tippen: nicht installiert = laden, installiert = Probe anhören.
  * Gedrückt halten: Menü (laden/abbrechen, Probe, als Standard, löschen).
- * Autor: PinkChickPower, Lizenz GPL-3.0-or-later
+ * Autor: MooCrumpus, Lizenz GPL-3.0-or-later
  */
 import QtQuick 2.6
 import Sailfish.Silica 1.0

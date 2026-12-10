@@ -1,6 +1,6 @@
 /*
  * Piper-Stimmen – Über die App, Lizenzen
- * Autor: PinkChickPower, Lizenz GPL-3.0-or-later
+ * Autor: MooCrumpus, Lizenz GPL-3.0-or-later
  */
 import QtQuick 2.6
 import Sailfish.Silica 1.0
@@ -50,7 +50,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: "piper-ansage © 2026 PinkChickPower – GPL-3.0-or-later\n"
+                text: "piper-ansage © 2026 MooCrumpus – GPL-3.0-or-later\n"
                       + "Piper 2023.11.14-2 – MIT\n"
                       + "piper-phonemize – MIT\n"
                       + "espeak-ng – GPL-3.0-or-later\n"

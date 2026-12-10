@@ -18,7 +18,7 @@
 # Nur Standardbibliothek, läuft mit Python 3.4+. Diese Datei darf frei in
 # eigene Apps kopiert werden.
 #
-# Teil von piper-ansage, © 2026 PinkChickPower, GPL-3.0-or-later.
+# Teil von piper-ansage, © 2026 MooCrumpus, GPL-3.0-or-later.
 # Abweichend davon darf diese eine Datei auch unter der MIT-Lizenz genutzt werden.
 
 import json

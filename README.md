@@ -27,7 +27,7 @@ sandbox and adds a user service). Download the RPM from the
 the phone (developer mode, terminal):
 
 ```sh
-devel-su pkcon -y install-local piper-ansage-1.2.1-1.aarch64.rpm
+devel-su pkcon -y install-local piper-ansage-1.2.2-1.aarch64.rpm
 ```
 
 PicoTTS (package `picotts`) is replaced automatically, because both own
@@ -100,7 +100,7 @@ Bug reports and ideas: [issues](https://github.com/MooCrumpus/piper-ansage/issue
 
 ## Licences
 
-- Scripts, app, service and catalogue: © 2026 PinkChickPower, GPL-3.0-or-later (`LICENSE`).
+- Scripts, app, service and catalogue: © 2026 MooCrumpus, GPL-3.0-or-later (`LICENSE`).
   `client/piperpost.py` may also be used under the MIT licence.
 - Piper 2023.11.14-2 (`piper/`, linux_aarch64 release, unmodified): MIT –
   https://github.com/rhasspy/piper
@@ -115,9 +115,13 @@ Bug reports and ideas: [issues](https://github.com/MooCrumpus/piper-ansage/issue
 piper-ansage ersetzt `pico2wave` durch Piper, bringt die App **Piper-Stimmen**
 (Stimmen laden, Standard je Sprache, Probe anhören) und den **Ansagen-Dienst**, über
 den Store-Apps in der Sandbox (TransitHop, VoltHop) sprechen können. Installation:
-`devel-su pkcon -y install-local piper-ansage-1.2.1-1.aarch64.rpm`, dann die App
+`devel-su pkcon -y install-local piper-ansage-1.2.2-1.aarch64.rpm`, dann die App
 öffnen und eine Stimme antippen. Die App spricht Deutsch, Englisch, Französisch und
 Spanisch, je nach Telefonsprache.
+
+### Neu in 1.2.2
+
+- Autorenname jetzt MooCrumpus (wie das GitHub-Konto), sonst unverändert.
 
 ### Neu in 1.2.1
 

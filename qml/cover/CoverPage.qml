@@ -1,6 +1,6 @@
 /*
  * Piper-Stimmen – Cover: Standardstimme je Sprache
- * Autor: PinkChickPower, Lizenz GPL-3.0-or-later
+ * Autor: MooCrumpus, Lizenz GPL-3.0-or-later
  */
 import QtQuick 2.6
 import Sailfish.Silica 1.0

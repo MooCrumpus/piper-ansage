@@ -1,5 +1,5 @@
 # piper-briefkasten – Sprachausgabe für Apps in der Sailjail-Sandbox
-# Teil von piper-ansage, © 2026 PinkChickPower, GPL-3.0-or-later
+# Teil von piper-ansage, © 2026 MooCrumpus, GPL-3.0-or-later
 [Unit]
 Description=piper-ansage: Briefkasten für Ansagen aus Sandbox-Apps
 After=pre-user-session.target
