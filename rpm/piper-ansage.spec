@@ -3,7 +3,7 @@ Summary:    Piper-Stimmen als pico2wave-Ersatz, mit App und Ansagen-Dienst
 Version:    1.2.1
 Release:    1
 License:    GPLv3+ and MIT
-URL:        https://github.com/rhasspy/piper
+URL:        https://github.com/MooCrumpus/piper-ansage
 AutoReqProv: no
 Requires:   curl
 Requires:   python3-base

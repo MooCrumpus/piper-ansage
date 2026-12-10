@@ -22,7 +22,8 @@ Jolla phone running Sailfish OS 5.
 ## Installation
 
 Not available in the Jolla Store (it installs into `/usr/bin`, runs without a
-sandbox and adds a user service). Download the RPM from the releases page, then on
+sandbox and adds a user service). Download the RPM from the
+[releases page](https://github.com/MooCrumpus/piper-ansage/releases), then on
 the phone (developer mode, terminal):
 
 ```sh
@@ -92,6 +93,10 @@ sh build.sh                    # -> rpmbuild/RPMS/aarch64/piper-ansage-<version>
 ```
 
 `tools/make_icon.py` redraws the app icon (needs Pillow).
+
+## Feedback
+
+Bug reports and ideas: [issues](https://github.com/MooCrumpus/piper-ansage/issues).
 
 ## Licences
 
