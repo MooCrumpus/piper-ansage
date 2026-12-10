@@ -1,0 +1,140 @@
+# Piper-Stimmen – English. de: = Original (nicht ändern) · en: = Übersetzung · \n = Zeilenumbruch
+# Platzhalter %1, %2 … unverändert lassen. Fehlende Zeilen zeigen Englisch.
+
+de: Dienst läuft
+en: Service running
+
+de: Dienst aus
+en: Service off
+
+de: Über Piper-Stimmen
+en: About Piper Voices
+
+de: Natürlich klingende Ansagen mit Piper, ganz ohne Internet. piper-ansage ersetzt pico2wave, so spricht Pure Maps mit Piper-Stimmen. Apps in der Sandbox (z. B. TransitHop und VoltHop) erreichen Piper über den Ansagen-Dienst: Sie legen ihre Texte in ihrem eigenen Datenordner ab, der Dienst spricht sie.
+en: Natural-sounding announcements with Piper, completely offline. piper-ansage replaces pico2wave, so Pure Maps speaks with Piper voices. Sandboxed apps (e.g. TransitHop and VoltHop) reach Piper through the announcement service: they drop their texts into their own data folder and the service speaks them.
+
+de: Stimmen
+en: Voices
+
+de: Die Stimmen kommen von huggingface.co/rhasspy/piper-voices und liegen in ~/.local/share/piper-ansage/stimmen. Jede Stimme hat ihre eigene Lizenz (steht in der .onnx.json-Datei und in der Modellbeschreibung).
+en: The voices come from huggingface.co/rhasspy/piper-voices and are stored in ~/.local/share/piper-ansage/stimmen. Each voice has its own licence (see its .onnx.json file and the model card).
+
+de: Lizenzen
+en: Licences
+
+de: Entwickelt mit Hilfe von KI-Werkzeugen.
+en: Developed with the help of AI tools.
+
+de: Noch keine App angemeldet. Apps wie TransitHop und VoltHop melden sich beim ersten Start.
+en: No app connected yet. Apps such as TransitHop and VoltHop connect when they first start.
+
+de: Angemeldete Apps: %1
+en: Connected apps: %1
+
+de: Dienst neu starten
+en: Restart service
+
+de: Dienst starten
+en: Start service
+
+de: Aktualisieren
+en: Refresh
+
+de: Piper-Stimmen
+en: Piper Voices
+
+de: Ansagen-Dienst läuft
+en: Announcement service is running
+
+de: Ansagen-Dienst läuft nicht
+en: Announcement service is not running
+
+de: Tippen lädt eine Stimme oder spielt eine Probe. Gedrückt halten für mehr. Die Standardstimme einer Sprache nutzen Pure Maps und alle Apps, die keine eigene Stimme wählen.
+en: Tap to download a voice or play a sample. Press and hold for more. Pure Maps and all apps that do not pick a voice of their own use the default voice of a language.
+
+de: Frei: %1 MB.
+en: Free: %1 MB.
+
+de: …
+en: …
+
+de: Standard
+en: Default
+
+de: geladen
+en: installed
+
+de: laden
+en: download
+
+de: Herunterladen (%1 MB)
+en: Download (%1 MB)
+
+de: Herunterladen abbrechen
+en: Cancel download
+
+de: Probe anhalten
+en: Stop sample
+
+de: Probe anhören
+en: Play sample
+
+de: Als Standard für %1
+en: Default for %1
+
+de: Löschen
+en: Delete
+
+de: Lösche %1
+en: Deleting %1
+
+de: Kein Stimmenkatalog gefunden
+en: No voice catalogue found
+
+de: Deutsch
+en: German
+
+de: Englisch
+en: English
+
+de: Französisch
+en: French
+
+de: Spanisch
+en: Spanish
+
+de: Frau
+en: female
+
+de: Mann
+en: male
+
+de: britisch
+en: British
+
+de: sehr schnell, einfacher Klang
+en: very fast, simple sound
+
+de: einfache Qualität
+en: basic quality
+
+de: gute Qualität
+en: good quality
+
+de: beste Qualität, langsamer
+en: best quality, slower
+
+de: %1 MB
+en: %1 MB
+
+de: Zu wenig freier Speicher (%1 MB frei).
+en: Not enough free storage (%1 MB free).
+
+de: %1 konnte nicht geladen werden: %2
+en: Could not download %1: %2
+
+de: Probe fehlgeschlagen: %1
+en: Sample failed: %1
+
+de: Interner Fehler – Einzelheiten im Protokoll.
+en: Internal error – see the log for details.

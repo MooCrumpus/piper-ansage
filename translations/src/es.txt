@@ -1,0 +1,140 @@
+# Piper-Stimmen – Español. de: = Original (nicht ändern) · es: = Übersetzung · \n = Zeilenumbruch
+# Platzhalter %1, %2 … unverändert lassen. Fehlende Zeilen zeigen Englisch.
+
+de: Dienst läuft
+es: Servicio activo
+
+de: Dienst aus
+es: Servicio parado
+
+de: Über Piper-Stimmen
+es: Acerca de Voces Piper
+
+de: Natürlich klingende Ansagen mit Piper, ganz ohne Internet. piper-ansage ersetzt pico2wave, so spricht Pure Maps mit Piper-Stimmen. Apps in der Sandbox (z. B. TransitHop und VoltHop) erreichen Piper über den Ansagen-Dienst: Sie legen ihre Texte in ihrem eigenen Datenordner ab, der Dienst spricht sie.
+es: Avisos de voz naturales con Piper, sin Internet. piper-ansage sustituye a pico2wave, así Pure Maps habla con voces Piper. Las apps en el entorno aislado (p. ej. TransitHop y VoltHop) llegan a Piper a través del servicio de avisos: dejan sus textos en su propia carpeta de datos y el servicio los pronuncia.
+
+de: Stimmen
+es: Voces
+
+de: Die Stimmen kommen von huggingface.co/rhasspy/piper-voices und liegen in ~/.local/share/piper-ansage/stimmen. Jede Stimme hat ihre eigene Lizenz (steht in der .onnx.json-Datei und in der Modellbeschreibung).
+es: Las voces proceden de huggingface.co/rhasspy/piper-voices y se guardan en ~/.local/share/piper-ansage/stimmen. Cada voz tiene su propia licencia (ver su archivo .onnx.json y la ficha del modelo).
+
+de: Lizenzen
+es: Licencias
+
+de: Entwickelt mit Hilfe von KI-Werkzeugen.
+es: Desarrollado con la ayuda de herramientas de IA.
+
+de: Noch keine App angemeldet. Apps wie TransitHop und VoltHop melden sich beim ersten Start.
+es: Aún no hay apps conectadas. Apps como TransitHop y VoltHop se conectan al iniciarse por primera vez.
+
+de: Angemeldete Apps: %1
+es: Apps conectadas: %1
+
+de: Dienst neu starten
+es: Reiniciar servicio
+
+de: Dienst starten
+es: Iniciar servicio
+
+de: Aktualisieren
+es: Actualizar
+
+de: Piper-Stimmen
+es: Voces Piper
+
+de: Ansagen-Dienst läuft
+es: El servicio de avisos está activo
+
+de: Ansagen-Dienst läuft nicht
+es: El servicio de avisos no está activo
+
+de: Tippen lädt eine Stimme oder spielt eine Probe. Gedrückt halten für mehr. Die Standardstimme einer Sprache nutzen Pure Maps und alle Apps, die keine eigene Stimme wählen.
+es: Toca para descargar una voz o escuchar una muestra. Mantén pulsado para más opciones. Pure Maps y todas las apps que no eligen su propia voz usan la voz predeterminada de cada idioma.
+
+de: Frei: %1 MB.
+es: Libre: %1 MB.
+
+de: …
+es: …
+
+de: Standard
+es: Predeterminada
+
+de: geladen
+es: instalada
+
+de: laden
+es: descargar
+
+de: Herunterladen (%1 MB)
+es: Descargar (%1 MB)
+
+de: Herunterladen abbrechen
+es: Cancelar descarga
+
+de: Probe anhalten
+es: Detener muestra
+
+de: Probe anhören
+es: Escuchar muestra
+
+de: Als Standard für %1
+es: Predeterminada para %1
+
+de: Löschen
+es: Eliminar
+
+de: Lösche %1
+es: Eliminando %1
+
+de: Kein Stimmenkatalog gefunden
+es: No se encontró el catálogo de voces
+
+de: Deutsch
+es: Alemán
+
+de: Englisch
+es: Inglés
+
+de: Französisch
+es: Francés
+
+de: Spanisch
+es: Español
+
+de: Frau
+es: mujer
+
+de: Mann
+es: hombre
+
+de: britisch
+es: británico
+
+de: sehr schnell, einfacher Klang
+es: muy rápida, sonido sencillo
+
+de: einfache Qualität
+es: calidad básica
+
+de: gute Qualität
+es: buena calidad
+
+de: beste Qualität, langsamer
+es: mejor calidad, más lenta
+
+de: %1 MB
+es: %1 MB
+
+de: Zu wenig freier Speicher (%1 MB frei).
+es: No hay suficiente espacio libre (%1 MB libres).
+
+de: %1 konnte nicht geladen werden: %2
+es: No se pudo descargar %1: %2
+
+de: Probe fehlgeschlagen: %1
+es: Falló la muestra: %1
+
+de: Interner Fehler – Einzelheiten im Protokoll.
+es: Error interno – detalles en el registro.

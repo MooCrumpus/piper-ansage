@@ -1,31 +1,50 @@
 #!/bin/sh
 #
-# piper-stimme – Piper-Stimmen (Deutsch, Englisch) laden, wählen und anhören.
+# piper-stimme – Piper-Stimmen laden, wählen und anhören (Kommandozeile).
+# Dasselbe geht bequemer mit der App „Piper-Stimmen“.
 #
 #   piper-stimme liste                 Stimmen zeigen (installiert / ladbar)
-#   piper-stimme laden <name>          herunterladen (root); ist es die erste
-#                                      Stimme ihrer Sprache, wird sie Standard
-#   piper-stimme nimm <name>           installierte Stimme als Standard ihrer
-#                                      Sprache setzen (root)
-#   piper-stimme datei <pfad.onnx> [de|en]  vorhandene Stimmdatei übernehmen (root)
-#   piper-stimme test [name] ["Text"]  Probe sprechen (als defaultuser, nicht root)
+#   piper-stimme laden <name>          herunterladen; ist es die erste Stimme
+#                                      ihrer Sprache, wird sie deren Standard
+#   piper-stimme nimm <name>           installierte Stimme als Standard setzen
+#   piper-stimme weg <name>            heruntergeladene Stimme löschen
+#   piper-stimme datei <pfad.onnx> [de|en|fr|es]  eigene Stimmdatei übernehmen
+#   piper-stimme test [name] ["Text"]  Probe sprechen
+#
+# Ab 1.2.0 als normaler Benutzer (defaultuser) aufrufen, nicht als root:
+# Die Stimmen liegen in ~/.local/share/piper-ansage/stimmen/.
+# Stimmen am alten Ort /usr/share/piper-ansage/stimmen/ gelten weiter.
 #
 # Teil von piper-ansage, © 2026 PinkChickPower, GPLv3 oder neuer.
 
 DIR=/usr/share/piper-ansage
-STIMMEN=$DIR/stimmen
-KATALOG=$DIR/katalog.txt
+STIMMEN=${PIPER_STIMMEN_DIR:-$HOME/.local/share/piper-ansage/stimmen}
+ALT=$DIR/stimmen
+KATALOG=${PIPER_KATALOG:-$DIR/katalog.txt}
 BASIS=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0
 
 eintrag() { awk -v n="$1" '!/^#/ && $1 == n { print $2, $3 }' "$KATALOG"; }
 dateiname() {   # de/de_DE/thorsten/medium -> de_DE-thorsten-medium
     echo "$1" | awk -F/ '{ print $2 "-" $3 "-" $4 }'
 }
-brauche_root() {
-    [ "$(id -u)" = 0 ] || { echo "Bitte als root ausführen (devel-su)." >&2; exit 1; }
+kein_root() {
+    if [ "$(id -u)" = 0 ]; then
+        echo "Bitte als normaler Benutzer ausführen (nicht devel-su):" >&2
+        echo "die Stimmen liegen ab Version 1.2.0 im Home-Ordner." >&2
+        exit 1
+    fi
+}
+standard_von() {   # <sprache> -> Dateiname der Standardstimme (ohne .onnx)
+    for d in "$STIMMEN" "$ALT"; do
+        if [ -e "$d/$1.onnx" ]; then
+            basename "$(readlink -f "$d/$1.onnx")" .onnx
+            return
+        fi
+    done
 }
 setze_standard() {   # <datei.onnx> <sprache>
-    ln -sf "$1" "$STIMMEN/$2.onnx"
+    mkdir -p "$STIMMEN"
+    ln -sfn "$1" "$STIMMEN/$2.onnx"
     echo "Standardstimme für $2: $(basename "$1" .onnx)"
 }
 nachschlagen() {     # setzt sprache, pfad, f – oder bricht ab
@@ -35,48 +54,66 @@ nachschlagen() {     # setzt sprache, pfad, f – oder bricht ab
     pfad=${z#* }
     f=$(dateiname "$pfad")
 }
+installiert() {      # <dateiname> -> Pfad der .onnx oder leer
+    for d in "$STIMMEN" "$ALT"; do
+        if [ -f "$d/$1.onnx" ] && [ -f "$d/$1.onnx.json" ]; then echo "$d/$1.onnx"; return; fi
+    done
+}
 
 case "$1" in
 liste|"")
     echo "Stimmen (* = Standard ihrer Sprache, + = installiert):"
-    for sp in de en; do
-        aktiv=$(basename "$(readlink -f "$STIMMEN/$sp.onnx" 2>/dev/null)" .onnx 2>/dev/null)
-        [ "$sp" = de ] && echo " Deutsch:" || echo " Englisch:"
-        awk -v s="$sp" '!/^#/ && NF && $2 == s' "$KATALOG" | while read -r name lng pfad rest; do
+    for sp in $(awk '!/^#/ && NF { print $2 }' "$KATALOG" | awk '!s[$0]++'); do
+        aktiv=$(standard_von "$sp")
+        echo " $sp:"
+        awk -v s="$sp" '!/^#/ && NF && $2 == s' "$KATALOG" |
+        while read -r name lng pfad gs mb rest; do
             f=$(dateiname "$pfad")
             mark=" "
-            [ -f "$STIMMEN/$f.onnx" ] && mark="+"
+            [ -n "$(installiert "$f")" ] && mark="+"
             [ "$f" = "$aktiv" ] && mark="*"
-            printf '  %s %-14s %s\n' "$mark" "$name" "$rest"
+            printf '  %s %-14s %s (%s MB)\n' "$mark" "$name" "$rest" "$mb"
         done
     done
     ;;
 laden)
-    brauche_root
+    kein_root
     nachschlagen "$2"
     mkdir -p "$STIMMEN"
     echo "Lade $f …"
     curl -fL -o "$STIMMEN/$f.onnx.json.tmp" "$BASIS/$pfad/$f.onnx.json" &&
     curl -fL -o "$STIMMEN/$f.onnx.tmp" "$BASIS/$pfad/$f.onnx" || {
         rm -f "$STIMMEN/$f".*.tmp; echo "Download fehlgeschlagen." >&2; exit 1; }
-    mv "$STIMMEN/$f.onnx.json.tmp" "$STIMMEN/$f.onnx.json"
     mv "$STIMMEN/$f.onnx.tmp" "$STIMMEN/$f.onnx"
+    mv "$STIMMEN/$f.onnx.json.tmp" "$STIMMEN/$f.onnx.json"
     chmod 644 "$STIMMEN/$f.onnx" "$STIMMEN/$f.onnx.json"
-    if [ -e "$STIMMEN/$sprache.onnx" ]; then
-        echo "Installiert: $2 (Standard bleibt $(basename "$(readlink -f "$STIMMEN/$sprache.onnx")" .onnx);"
-        echo "ändern mit: piper-stimme nimm $2)"
+    alt=$(standard_von "$sprache")
+    if [ -n "$alt" ]; then
+        echo "Installiert: $2 (Standard bleibt $alt; ändern mit: piper-stimme nimm $2)"
     else
         setze_standard "$STIMMEN/$f.onnx" "$sprache"
     fi
     ;;
 nimm)
-    brauche_root
+    kein_root
     nachschlagen "$2"
-    [ -f "$STIMMEN/$f.onnx" ] || { echo "Nicht installiert – erst: piper-stimme laden $2" >&2; exit 1; }
-    setze_standard "$STIMMEN/$f.onnx" "$sprache"
+    datei=$(installiert "$f")
+    [ -n "$datei" ] || { echo "Nicht installiert – erst: piper-stimme laden $2" >&2; exit 1; }
+    setze_standard "$datei" "$sprache"
+    ;;
+weg)
+    kein_root
+    nachschlagen "$2"
+    [ -f "$STIMMEN/$f.onnx" ] || { echo "Nicht im eigenen Stimmenordner: $2" >&2; exit 1; }
+    if [ "$(standard_von "$sprache")" = "$f" ] && [ -L "$STIMMEN/$sprache.onnx" ]; then
+        rm -f "$STIMMEN/$sprache.onnx"
+        echo "Standard für $sprache entfernt."
+    fi
+    rm -f "$STIMMEN/$f.onnx" "$STIMMEN/$f.onnx.json"
+    echo "Gelöscht: $2"
     ;;
 datei)
-    brauche_root
+    kein_root
     src=$2
     sprache=${3:-de}
     [ -f "$src" ] && [ -f "$src.json" ] || {
@@ -92,28 +129,25 @@ test)
     if [ -n "$2" ] && [ -n "$(eintrag "$2")" ]; then name=$2; shift; fi
     sprache=de
     [ -n "$name" ] && sprache=$(eintrag "$name" | cut -d' ' -f1)
-    if [ "$sprache" = en ]; then
-        standard="In 300 metres, turn right onto Wilhelm Street. Then stay on the B 455 for two kilometres."
-        tag=en-GB
-    else
-        standard="In 300 Metern rechts abbiegen auf die Wilhelmstraße. Danach bleiben Sie zwei Kilometer auf der B 455."
-        tag=de-DE
-    fi
+    case "$sprache" in
+        en) standard="In 300 metres, turn right onto Wilhelm Street."; tag=en-GB ;;
+        fr) standard="Dans 300 mètres, tournez à droite rue Wilhelm."; tag=fr-FR ;;
+        es) standard="En 300 metros, gire a la derecha por la calle Wilhelm."; tag=es-ES ;;
+        *)  standard="In 300 Metern rechts abbiegen auf die Wilhelmstraße."; tag=de-DE ;;
+    esac
     text=${2:-$standard}
-    wav=${TMPDIR:-/tmp}/piper-stimme-test.wav
+    wav=${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/piper-stimme-test.wav
     start=$(date +%s.%N)
     PIPER_STIMME="$name" /usr/bin/pico2wave -w "$wav" -l "$tag" "$text" || exit 1
     ende=$(date +%s.%N)
     echo "Erzeugt in $(awk -v a="$start" -v b="$ende" 'BEGIN { printf "%.1f", b - a }') s"
     if command -v paplay >/dev/null; then paplay "$wav"
-    elif command -v gst-launch-1.0 >/dev/null; then
-        gst-launch-1.0 -q playbin uri="file://$wav" >/dev/null
     elif command -v aplay >/dev/null; then aplay -q "$wav"
     else echo "Kein Abspielprogramm gefunden – Datei: $wav"
     fi
     ;;
 *)
-    sed -n '3,13p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '3,17p' "$0" | sed 's/^# \{0,1\}//'
     exit 1
     ;;
 esac

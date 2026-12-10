@@ -10,13 +10,20 @@
 #   -s/--stimme oder die Umgebungsvariable PIPER_STIMME wählen eine Stimme
 #   aus katalog.txt (z. B. kerstin, thorsten, jenny, alan). Sie wird nur
 #   genommen, wenn sie installiert ist und zur Sprache passt.
-#   Sonst gilt die Standardstimme der Sprache: Link stimmen/<sprache>.onnx
-#   (z. B. de.onnx, en.onnx), gesetzt mit „piper-stimme“.
-#   Ohne passende Stimme spricht eSpeak NG.
+#   Sonst gilt die Standardstimme der Sprache: Link <sprache>.onnx
+#   (z. B. de.onnx, en.onnx), gesetzt mit „piper-stimme“ oder der App
+#   „Piper-Stimmen“. Ohne passende Stimme spricht eSpeak NG.
+#
+# Stimmen liegen ab 1.2.0 im Home-Ordner des Benutzers:
+#   ~/.local/share/piper-ansage/stimmen/   (lädt die App ohne root)
+# Der alte Ort /usr/share/piper-ansage/stimmen/ wird weiter gelesen.
 #
 # Teil von piper-ansage, © 2026 PinkChickPower, GPLv3 oder neuer.
 
 DIR=/usr/share/piper-ansage
+# Stimmenordner: zuerst der des Benutzers, dann der alte gemeinsame
+USTIMMEN=${PIPER_STIMMEN_DIR:-${HOME:-/nonexistent}/.local/share/piper-ansage/stimmen}
+SSTIMMEN=$DIR/stimmen
 out=""
 lang="en-US"
 text=""
@@ -58,13 +65,19 @@ if [ -n "$stimme" ] && [ -f "$DIR/katalog.txt" ]; then
     if [ -n "$zeile" ] && [ "$s_lang" = "$code" ]; then
         # de/de_DE/kerstin/low -> de_DE-kerstin-low.onnx
         f=$(echo "$s_pfad" | awk -F/ '{ print $2 "-" $3 "-" $4 }')
-        [ -f "$DIR/stimmen/$f.onnx" ] && model="$DIR/stimmen/$f.onnx"
+        for d in "$USTIMMEN" "$SSTIMMEN"; do
+            if [ -z "$model" ] && [ -f "$d/$f.onnx" ] && [ -f "$d/$f.onnx.json" ]; then
+                model="$d/$f.onnx"
+            fi
+        done
     fi
 fi
-# 2. Standardstimme der Sprache
-if [ -z "$model" ]; then
-    model=$(readlink -f "$DIR/stimmen/$code.onnx" 2>/dev/null)
-fi
+# 2. Standardstimme der Sprache (zuerst die des Benutzers)
+for d in "$USTIMMEN" "$SSTIMMEN"; do
+    if [ -z "$model" ] && [ -e "$d/$code.onnx" ]; then
+        model=$(readlink -f "$d/$code.onnx" 2>/dev/null)
+    fi
+done
 
 if [ -n "$model" ] && [ -f "$model" ]; then
     if printf '%s\n' "$text" | "$DIR/piper/piper" --model "$model" \

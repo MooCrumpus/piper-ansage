@@ -1,2 +1,4 @@
 rpmbuild/
 bau.log
+__pycache__/
+*.pyc

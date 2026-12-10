@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=piper-ansage
+Exec=sailfish-qml piper-ansage
+Name=Piper Voices
+Name[de]=Piper-Stimmen
+Name[fr]=Voix Piper
+Name[es]=Voces Piper
+Comment=Natural offline voices for Pure Maps, TransitHop and VoltHop
+Comment[de]=Natürliche Offline-Stimmen für Pure Maps, TransitHop und VoltHop
+Comment[fr]=Voix naturelles hors ligne pour Pure Maps, TransitHop et VoltHop
+Comment[es]=Voces naturales sin conexión para Pure Maps, TransitHop y VoltHop
+
+# Ohne Sandbox: die App schreibt Stimmen in ~/.local/share/piper-ansage,
+# ruft pico2wave/paplay auf und steuert den Benutzerdienst piper-briefkasten.
+[X-Sailjail]
+Sandboxing=Disabled
